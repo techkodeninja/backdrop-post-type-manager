@@ -106,8 +106,12 @@ class Component implements Bootable {
 				[ $this, 'list_page' ]
 			);
 
+			// The add/edit form has no menu item: it is reached from
+			// the Add New button on the list (and the Edit links).
+			// Registered under a null parent so the page exists and
+			// its URL works, without showing in any menu.
 			$this->add_hook = add_submenu_page(
-				'backdrop-manager',
+				null,
 				esc_html__( 'Add New Post Type', 'backdrop-post-type-manager' ),
 				esc_html__( 'Add New Post Type', 'backdrop-post-type-manager' ),
 				'manage_options',
@@ -137,8 +141,12 @@ class Component implements Bootable {
 				[ $this, 'list_page' ]
 			);
 
+			// The add/edit form has no menu item: it is reached from
+			// the Add New button on the list (and the Edit links).
+			// Registered under a null parent so the page exists and
+			// its URL works, without showing in any menu.
 			$this->add_hook = add_submenu_page(
-				'backdrop-post-type-manager',
+				null,
 				esc_html__( 'Add New Post Type', 'backdrop-post-type-manager' ),
 				esc_html__( 'Add New Post Type', 'backdrop-post-type-manager' ),
 				'manage_options',

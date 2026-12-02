@@ -24,7 +24,7 @@ It runs on the Backdrop framework 2.0, bundled with the plugin and shared with t
 
 1. Upload the `backdrop-post-type-manager` folder to your `/wp-content/plugins/` directory.
 2. Activate the plugin through the Plugins screen.
-3. Go to Post Type Manager in the admin menu and click Add New Post Type to create your first type.
+3. Go to Post Type Manager in the admin menu and click Add New on the list to create your first type.
 
 == Frequently Asked Questions ==
 
@@ -58,4 +58,5 @@ Each type gets its own top-level menu, with the icon from its settings. The mana
 * Initial release. Create and manage custom post types from one admin screen, with no types included. Runs on the Backdrop framework 2.0.
 * Each type has a key, singular and plural labels, description, menu icon, supports, built-in taxonomies, rewrite slug, archive, and visibility settings.
 * Labels are built from the singular and plural; the rewrite rules flush whenever the list changes.
-* The manager screens nest under Backdrop Manager when it is active, and keep their own top-level "Post Types" menu when it is not.
+* The manager screens nest under Backdrop Manager when it is active, and keep their own top-level "Post Type Manager" menu when it is not.
+* The add/edit form has no menu item of its own: it is reached from the Add New button on the list and the Edit links.
