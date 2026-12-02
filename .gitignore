@@ -1,0 +1,7 @@
+node_modules
+vendor
+
+# Built by `npm run build`.
+/backdrop-post-type-manager/
+backdrop-post-type-manager-*.zip
+.DS_Store
