@@ -72,11 +72,21 @@ class Component implements Bootable {
 	 * @return void
 	 */
 	public function boot(): void {
-		add_action( 'admin_menu', [ $this, 'admin_menu' ], 9 );
+
+		// Priority 10, after Backdrop Manager's own menu (priority 9),
+		// so the parent menu exists first when this plugin nests under
+		// it. When Backdrop Manager is not active, the priority does
+		// not matter: this plugin registers its own top-level menu.
+		add_action( 'admin_menu', [ $this, 'admin_menu' ], 10 );
 	}
 
 	/**
-	 * Adds the top-level menu and the manager pages.
+	 * Adds the manager pages.
+	 *
+	 * When Backdrop Manager is active, the pages nest under its menu.
+	 * Otherwise this plugin keeps its own top-level "Post Types" menu,
+	 * so it works on its own. The page slugs never change either way,
+	 * so every link to the list and the form keeps working.
 	 *
 	 * @since  0.1.0
 	 * @access public
@@ -84,35 +94,58 @@ class Component implements Bootable {
 	 */
 	public function admin_menu(): void {
 
-		// The top-level page is the post type list.
-		$this->menu_hook = add_menu_page(
-			esc_html__( 'Post Types', 'backdrop-post-type-manager' ),
-			esc_html__( 'Post Types', 'backdrop-post-type-manager' ),
-			'manage_options',
-			'backdrop-post-type-manager',
-			[ $this, 'list_page' ],
-			'dashicons-admin-post'
-		);
+		// Backdrop Manager is active: nest under its menu.
+		if ( defined( 'BACKDROP_MANAGER_VERSION' ) ) {
 
-		// The list again as the first submenu, so it appears in the
-		// submenu as well as the top-level menu.
-		add_submenu_page(
-			'backdrop-post-type-manager',
-			esc_html__( 'Post Types', 'backdrop-post-type-manager' ),
-			esc_html__( 'Post Types', 'backdrop-post-type-manager' ),
-			'manage_options',
-			'backdrop-post-type-manager',
-			[ $this, 'list_page' ]
-		);
+			$this->menu_hook = add_submenu_page(
+				'backdrop-manager',
+				esc_html__( 'Post Types', 'backdrop-post-type-manager' ),
+				esc_html__( 'Post Types', 'backdrop-post-type-manager' ),
+				'manage_options',
+				'backdrop-post-type-manager',
+				[ $this, 'list_page' ]
+			);
 
-		$this->add_hook = add_submenu_page(
-			'backdrop-post-type-manager',
-			esc_html__( 'Add New Post Type', 'backdrop-post-type-manager' ),
-			esc_html__( 'Add New',          'backdrop-post-type-manager' ),
-			'manage_options',
-			'backdrop-post-type-manager-new',
-			[ $this, 'form_page' ]
-		);
+			$this->add_hook = add_submenu_page(
+				'backdrop-manager',
+				esc_html__( 'Add New Post Type', 'backdrop-post-type-manager' ),
+				esc_html__( 'Add New',          'backdrop-post-type-manager' ),
+				'manage_options',
+				'backdrop-post-type-manager-new',
+				[ $this, 'form_page' ]
+			);
+		} else {
+
+			// No Backdrop Manager: our own top-level menu.
+			$this->menu_hook = add_menu_page(
+				esc_html__( 'Post Types', 'backdrop-post-type-manager' ),
+				esc_html__( 'Post Types', 'backdrop-post-type-manager' ),
+				'manage_options',
+				'backdrop-post-type-manager',
+				[ $this, 'list_page' ],
+				'dashicons-admin-post'
+			);
+
+			// The list again as the first submenu, so it appears in the
+			// submenu as well as the top-level menu.
+			add_submenu_page(
+				'backdrop-post-type-manager',
+				esc_html__( 'Post Types', 'backdrop-post-type-manager' ),
+				esc_html__( 'Post Types', 'backdrop-post-type-manager' ),
+				'manage_options',
+				'backdrop-post-type-manager',
+				[ $this, 'list_page' ]
+			);
+
+			$this->add_hook = add_submenu_page(
+				'backdrop-post-type-manager',
+				esc_html__( 'Add New Post Type', 'backdrop-post-type-manager' ),
+				esc_html__( 'Add New',          'backdrop-post-type-manager' ),
+				'manage_options',
+				'backdrop-post-type-manager-new',
+				[ $this, 'form_page' ]
+			);
+		}
 
 		// Handle deletes, saves and the not-found redirect before any
 		// output, so wp_safe_redirect() can send its headers. The page

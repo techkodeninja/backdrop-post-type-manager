@@ -16,7 +16,7 @@ Backdrop Post Type Manager lets you create custom post types from one admin scre
 
 The plugin ships with no types. You create them all here, under Post Types in the admin menu.
 
-Types are stored in one option and registered on `init`. The rewrite rules are flushed whenever the list changes, so a new type's archive works right away. Each type gets its own top-level menu with the icon you picked, and its labels are built from the singular and plural you type — there is no label editor to fill in.
+Types are stored in one option and registered on `init`. The rewrite rules are flushed whenever the list changes, so a new type's archive works right away. Each type gets its own top-level menu with the icon you picked, and its labels are built from the singular and plural you type — there is no label editor to fill in. When Backdrop Manager is active, the manager screens nest under its menu instead of having their own top-level "Post Types" menu; when it is not active, this plugin keeps its own top-level menu.
 
 It runs on the Backdrop framework 2.0, bundled with the plugin and shared with the active theme when one is present.
 
@@ -50,7 +50,7 @@ Its posts are not deleted, but they are not shown anywhere until the post type i
 
 = Where do the types appear in the admin? =
 
-Each type gets its own top-level menu, with the icon from its settings. The manager itself lives under Post Types.
+Each type gets its own top-level menu, with the icon from its settings. The manager itself lives under Post Types — or under Backdrop Manager, when that plugin is active.
 
 == Changelog ==
 
@@ -58,3 +58,4 @@ Each type gets its own top-level menu, with the icon from its settings. The mana
 * Initial release. Create and manage custom post types from one admin screen, with no types included. Runs on the Backdrop framework 2.0.
 * Each type has a key, singular and plural labels, description, menu icon, supports, built-in taxonomies, rewrite slug, archive, and visibility settings.
 * Labels are built from the singular and plural; the rewrite rules flush whenever the list changes.
+* The manager screens nest under Backdrop Manager when it is active, and keep their own top-level "Post Types" menu when it is not.

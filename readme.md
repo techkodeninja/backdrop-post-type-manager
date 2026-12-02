@@ -40,6 +40,10 @@ registered on `init`. The rewrite rules are flushed whenever the list
 changes, so a new type's archive works right away. Each type gets its own
 top-level menu with the icon you picked.
 
+When Backdrop Manager is active, the manager screens nest under its menu
+instead of having their own top-level "Post Types" menu. When it is not
+active, this plugin keeps its own top-level menu, so it works on its own.
+
 ## Changelog
 
 See `readme.txt` for the full changelog. Current version: 0.1.0 (unreleased).
