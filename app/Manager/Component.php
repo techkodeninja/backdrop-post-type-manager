@@ -100,7 +100,7 @@ class Component implements Bootable {
 			$this->menu_hook = add_submenu_page(
 				'backdrop-manager',
 				esc_html__( 'Post Types', 'backdrop-post-type-manager' ),
-				esc_html__( 'Post Types', 'backdrop-post-type-manager' ),
+				esc_html__( 'Post Type Manager', 'backdrop-post-type-manager' ),
 				'manage_options',
 				'backdrop-post-type-manager',
 				[ $this, 'list_page' ]
@@ -109,7 +109,7 @@ class Component implements Bootable {
 			$this->add_hook = add_submenu_page(
 				'backdrop-manager',
 				esc_html__( 'Add New Post Type', 'backdrop-post-type-manager' ),
-				esc_html__( 'Add New',          'backdrop-post-type-manager' ),
+				esc_html__( 'Add New Post Type', 'backdrop-post-type-manager' ),
 				'manage_options',
 				'backdrop-post-type-manager-new',
 				[ $this, 'form_page' ]
@@ -119,7 +119,7 @@ class Component implements Bootable {
 			// No Backdrop Manager: our own top-level menu.
 			$this->menu_hook = add_menu_page(
 				esc_html__( 'Post Types', 'backdrop-post-type-manager' ),
-				esc_html__( 'Post Types', 'backdrop-post-type-manager' ),
+				esc_html__( 'Post Type Manager', 'backdrop-post-type-manager' ),
 				'manage_options',
 				'backdrop-post-type-manager',
 				[ $this, 'list_page' ],
@@ -131,7 +131,7 @@ class Component implements Bootable {
 			add_submenu_page(
 				'backdrop-post-type-manager',
 				esc_html__( 'Post Types', 'backdrop-post-type-manager' ),
-				esc_html__( 'Post Types', 'backdrop-post-type-manager' ),
+				esc_html__( 'Post Type Manager', 'backdrop-post-type-manager' ),
 				'manage_options',
 				'backdrop-post-type-manager',
 				[ $this, 'list_page' ]
@@ -140,7 +140,7 @@ class Component implements Bootable {
 			$this->add_hook = add_submenu_page(
 				'backdrop-post-type-manager',
 				esc_html__( 'Add New Post Type', 'backdrop-post-type-manager' ),
-				esc_html__( 'Add New',          'backdrop-post-type-manager' ),
+				esc_html__( 'Add New Post Type', 'backdrop-post-type-manager' ),
 				'manage_options',
 				'backdrop-post-type-manager-new',
 				[ $this, 'form_page' ]

@@ -9,7 +9,8 @@ The plugin ships with **no types**. You create them all here.
 
 ## Adding a type
 
-Go to **Post Types** in the admin menu and click **Add New**.
+Go to **Post Type Manager** in the admin menu (under **Backdrop Manager**
+when it is active) and click **Add New Post Type**.
 
 - **Post type key** — lowercase letters, numbers and underscores, up to 20
   characters, for example `docs`. This is the name ClassicPress uses for

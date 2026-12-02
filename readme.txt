@@ -24,7 +24,7 @@ It runs on the Backdrop framework 2.0, bundled with the plugin and shared with t
 
 1. Upload the `backdrop-post-type-manager` folder to your `/wp-content/plugins/` directory.
 2. Activate the plugin through the Plugins screen.
-3. Go to Post Types in the admin menu and click Add New to create your first type.
+3. Go to Post Type Manager in the admin menu and click Add New Post Type to create your first type.
 
 == Frequently Asked Questions ==
 
@@ -50,7 +50,7 @@ Its posts are not deleted, but they are not shown anywhere until the post type i
 
 = Where do the types appear in the admin? =
 
-Each type gets its own top-level menu, with the icon from its settings. The manager itself lives under Post Types — or under Backdrop Manager, when that plugin is active.
+Each type gets its own top-level menu, with the icon from its settings. The manager itself lives under Post Type Manager — under Backdrop Manager when that plugin is active, or as its own top-level menu when it is not.
 
 == Changelog ==
 
